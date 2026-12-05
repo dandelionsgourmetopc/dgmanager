@@ -24,7 +24,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
 var st=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
 var m=document.getElementById('m');
 if(!navigator.onLine){m.textContent='No internet. Manager access needs a connection.';}
-else if(st){m.textContent='Opening manager access…';document.getElementById('spl').hidden=false;setTimeout(function(){var m=document.querySelector('.dgs .m,.kld .m');if(m&&!/internet|error|try/i.test(m.textContent))m.textContent='Slow internet. Still loading…';},12000);setTimeout(function(){location.href=document.getElementById('go').href;},600);}
+else if(st){m.textContent='Opening manager access…';document.getElementById('spl').hidden=false;setTimeout(function(){var m=document.querySelector('.dgs .m,.kld .m');if(m&&!/internet|error|try/i.test(m.textContent))m.textContent='Slow internet. Still loading…';},12000);setTimeout(function(){location.replace(document.getElementById('go').href);},600);}
 else{m.innerHTML='<b>Install this app first:</b> Chrome menu &#8942; &rarr; <b>Add to Home screen</b> (or <b>Install app</b>). On iPhone: Share &rarr; <b>Add to Home Screen</b>.<br><br>Then open <b>DG Manager</b> from your home screen. Or tap the button to open it now.';}
 </script>
 </body></html>
